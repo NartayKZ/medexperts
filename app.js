@@ -1,5 +1,5 @@
 // ===== 1. НАСТРОЙКИ (единственное, что правится в коде) =====
-const SETTINGS_URL = ""; // CSV-ссылка на вкладку «Баптаулар»; пусто = демо-данные
+const SETTINGS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=484491230&single=true&output=csv"; // CSV-ссылка на вкладку «Баптаулар»; пусто = демо-данные
 const API_URL = ""; // адрес Apps Script для рейтинга (понадобится на этапе 2)
 // ===== 2. ЗАПАСНЫЕ ТЕКСТЫ: [қазақша, русский]. Основные берутся из вкладки «Тексттер» =====
 const TXT = { // словарь: ключ -> [kk, ru]
