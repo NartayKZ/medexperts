@@ -1,15 +1,15 @@
 // ===== ЕДИНЫЙ ФАЙЛ ССЫЛОК: впишите сюда адреса всех таблиц и сервера, больше нигде менять ссылки не нужно =====
 // Как получить ссылку на вкладку: в Google Таблице Файл → Поделиться → Опубликовать в интернете → выберите вкладку и формат «CSV» → Опубликовать → скопируйте ссылку.
 window.LINKS = { // все ссылки сайта: вставляйте между кавычками (пусто = не используется, сайт покажет демо-данные)
- url_settings: "", // таблица «Баптаулар», вкладка «Баптаулар» (настройки сайта)
- url_texts: "", // таблица «Баптаулар», вкладка «Тексттер» (тексты, сообщение WhatsApp, «Обо мне»)
- url_design: "", // таблица «Баптаулар», вкладка «Дизайн» (цвета, шрифты, фон)
- url_rubrics: "", // таблица «Баптаулар», вкладка «Рубрикалар»
- url_links: "", // таблица «Баптаулар», вкладка «Сілтемелер» (полезные ссылки)
- url_q_kk: "", // таблица «Мазмұн», вкладка «Сұрақтар kk» (вопросы на казахском)
- url_q_ru: "", // таблица «Мазмұн», вкладка «Вопросы ru» (вопросы на русском)
- url_orders: "", // таблица «Мазмұн», вкладка «Приказдар» (список приказов)
- url_orgs: "", // таблица «Ұйымдар», вкладка «Ұйымдар» (области и организации)
- url_api: "" // адрес Apps Script (рейтинг и коды доступа): Развернуть → Веб-приложение → скопируйте URL
+ url_settings: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=484491230&single=true&output=csv", // таблица «Баптаулар», вкладка «Баптаулар» (настройки сайта)
+ url_texts: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=1007880415&single=true&output=csv", // таблица «Баптаулар», вкладка «Тексттер» (тексты, сообщение WhatsApp, «Обо мне»)
+ url_design: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=863489150&single=true&output=csv", // таблица «Баптаулар», вкладка «Дизайн» (цвета, шрифты, фон)
+ url_rubrics: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=689038117&single=true&output=csv", // таблица «Баптаулар», вкладка «Рубрикалар»
+ url_links: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=1044449961&single=true&output=csv", // таблица «Баптаулар», вкладка «Сілтемелер» (полезные ссылки)
+ url_q_kk: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUHhjKfpV63OvdS5jbQV7deHs9T58MR9cpA4kVZHvS6XuZoaihY85w3HAMIST49wqWeJaA9i_alngk/pub?gid=1460162507&single=true&output=csv", // таблица «Мазмұн», вкладка «Сұрақтар kk» (вопросы на казахском)
+ url_q_ru: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUHhjKfpV63OvdS5jbQV7deHs9T58MR9cpA4kVZHvS6XuZoaihY85w3HAMIST49wqWeJaA9i_alngk/pub?gid=203852884&single=true&output=csv", // таблица «Мазмұн», вкладка «Вопросы ru» (вопросы на русском)
+ url_orders: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUHhjKfpV63OvdS5jbQV7deHs9T58MR9cpA4kVZHvS6XuZoaihY85w3HAMIST49wqWeJaA9i_alngk/pub?gid=468610821&single=true&output=csv", // таблица «Мазмұн», вкладка «Приказдар» (список приказов)
+ url_orgs: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR0CnDWO8EZzld9kDYsGoTbcdH5c8RiAgHq0yBfbioyElqZwtmex_lq_sGT_itFO7GjDl6FrUcXIeoC/pub?gid=1649651134&single=true&output=csv", // таблица «Ұйымдар», вкладка «Ұйымдар» (области и организации)
+ url_api: "https://script.google.com/macros/s/AKfycbwIF1mQderZIp2yT6yJQeBKARPReBv4jiqnuRdJleM2SDUHTdhA9kHZ_BMiGWSYcw8/exec" // адрес Apps Script (рейтинг и коды доступа): Развернуть → Веб-приложение → скопируйте URL
 }; // конец списка ссылок
 window.SOUNDS = {ok:[], bad:[]}; // свои звуки: загрузите mp3 в папку sounds и впишите пути, например bad:["sounds/kate1.mp3"]; пусто = простые сигналы
