@@ -1,7 +1,7 @@
 // ===== ЕДИНЫЙ ФАЙЛ ССЫЛОК: впишите сюда адреса всех  таблиц и сервера, больше нигде менять ссылки не нужно =====
 // Как получить ссылку на вкладку: в Google Таблице Файл → Поделиться → Опубликовать в интернете → выберите вкладку и формат «CSV» → Опубликовать → скопируйте ссылку.
 window.LINKS = { // все ссылки сайта: вставляйте между кавычками (пусто = не используется, сайт покажет демо-данные)
- url_settings: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=484491230&single=true&output=csv", // таблица «Баптаулар», вкладка «Баптаулар» (настройки сайта)
+ url_settings: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=750198025&single=true&output=csv", // таблица «Баптаулар», вкладка «Баптаулар» (настройки сайта)
  url_texts: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=1007880415&single=true&output=csv", // таблица «Баптаулар», вкладка «Тексттер» (тексты, сообщение WhatsApp, «Обо мне»)
  url_design: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=863489150&single=true&output=csv", // таблица «Баптаулар», вкладка «Дизайн» (цвета, шрифты, фон)
  url_rubrics: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAci8ov_7nLFBQ1SxLOmVHIPwJqOEB68uSyj6mL-PwpmDLtQYzecRfV_17b9Y8vQOh4Rj1pi6GZzdP/pub?gid=689038117&single=true&output=csv", // таблица «Баптаулар», вкладка «Рубрикалар»
