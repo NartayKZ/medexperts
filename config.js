@@ -10,6 +10,6 @@ window.LINKS = { // все ссылки сайта: вставляйте меж�
  url_q_ru: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUHhjKfpV63OvdS5jbQV7deHs9T58MR9cpA4kVZHvS6XuZoaihY85w3HAMIST49wqWeJaA9i_alngk/pub?gid=203852884&single=true&output=csv", // таблица «Мазмұн», вкладка «Вопросы ru» (вопросы на русском)
  url_orders: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUHhjKfpV63OvdS5jbQV7deHs9T58MR9cpA4kVZHvS6XuZoaihY85w3HAMIST49wqWeJaA9i_alngk/pub?gid=468610821&single=true&output=csv", // таблица «Мазмұн», вкладка «Приказдар» (список приказов)
  url_orgs: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR0CnDWO8EZzld9kDYsGoTbcdH5c8RiAgHq0yBfbioyElqZwtmex_lq_sGT_itFO7GjDl6FrUcXIeoC/pub?gid=1649651134&single=true&output=csv", // таблица «Ұйымдар», вкладка «Ұйымдар» (области и организации)
- url_api: "https://script.google.com/macros/s/AKfycbwIF1mQderZIp2yT6yJQeBKARPReBv4jiqnuRdJleM2SDUHTdhA9kHZ_BMiGWSYcw8/exec" // адрес Apps Script (рейтинг и коды доступа): Развернуть → Веб-приложение → скопируйте URL
+ url_api: "https://script.google.com/macros/s/AKfycby6FtAq5lM9dkuh8FBlYb69SjrFCCzIhbkOHjrFxUvJIO9R51m-mJmyVVUta5cvThY/exec" // адрес Apps Script (рейтинг и коды доступа): Развернуть → Веб-приложение → скопируйте URL
 }; // конец списка ссылок
 window.SOUNDS = {ok:[], bad:[]}; // свои звуки: загрузите mp3 в папку sounds и впишите пути, например bad:["sounds/kate1.mp3"]; пусто = простые сигналы
