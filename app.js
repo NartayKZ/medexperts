@@ -30,7 +30,7 @@ const TXT = { // словарь: ключ -> [kk, ru]
  res_title:["Нәтиже","Результат"], unans:["Жауапсыз","Без ответа"], mistakes:["Қателер","Ошибки"], home:["Басты бетке","На главную"], again:["Қайта тапсыру","Пройти снова"], // итоговый экран
  staff:["Қызметкерлер","Сотрудники"], orgs:["Ұйымдар","Организации"], staff_n:["қызм.","сотр."], q_n:["сұрақ","вопросов"], mine:["Менің нәтижелерім","Мои результаты"], tests:["тест","тестов"], // рейтинг
  local:["Рейтинг тек осы құрылғыдағы нәтижелерден құралған.","Рейтинг построен только по результатам на этом устройстве."], s_ph:["Бұйрықтан іздеу","Поиск по приказам"], nf:["Ештеңе табылмады","Ничего не найдено"], // рейтинг и поиск
- test_by:["Осы рубрика бойынша тест","Тест по этой рубрике"], about_t:["Автор туралы","Об авторе"], about:["Қысқаша мәтін «Тексттер» бетінде (about)","Краткий текст берётся из вкладки «Тексттер» (about)"], wa_support:["Сәлеметсіз бе! Сайт бойынша сұрағым бар.","Здравствуйте! У меня вопрос по сайту."], // приказы, о себе, WhatsApp
+ test_by:["Осы рубрика бойынша тест","Тест по этой рубрике"], about_t:["Сарапшы туралы","Об эксперте"], about:["Қысқаша мәтін «Тексттер» бетінде (about)","Краткий текст берётся из вкладки «Тексттер» (about)"], wa_support:["Сәлеметсіз бе! Сайт бойынша сұрағым бар.","Здравствуйте! У меня вопрос по сайту."], // приказы, о себе, WhatsApp
  code:["Код","Код"], enter:["Кіру","Войти"], proj_ok:["Жоба қолжетімділігі расталды","Доступ по проекту подтверждён"], proj_bad:["Аты немесе код қате","Неверное имя или код"], // вход по проекту
  wa_org_missing:["Сәлеметсіз бе! Менің ұйымым тізімде жоқ: ___ (облыс: ___). Қосып беріңіз.","Здравствуйте! Моей организации нет в списке: ___ (область: ___). Прошу добавить."] // текст WhatsApp
 };
@@ -321,8 +321,8 @@ function dbg(){ // отчёт ?debug по таблицам
  ORD.forEach(o=>{if(!isH(o.url))m.push(`приказ без https-ссылки: ${o.kk.slice(0,40)}`)});LNK.forEach(l=>{if(!isH(l.url))m.push(`ссылка без https: ${l.nk}`)}); // ссылки
  DSN.forEach(r=>{const p=(r[0]||"").trim();if(p&&!DKEY[p]&&!["Фоновая картинка","Затемнение фона"].includes(p))m.push(`Дизайн: непонятный параметр «${p}»`)}); // опечатки в «Дизайн»
  return `<div class="box"><b>?debug</b><br>${m.length?[...new Set(m)].map(esc).join("<br>"):"✔ ошибок не найдено"}</div>`} // отчёт
-// ===== 12. ПОИСК ОРГАНИЗАЦИЙ, АВТОР, МЕНЮ, ВХОД ПО ПРОЕКТУ =====
-const SECT=window.SECTIONS||[{id:"test",kk:"Тест",ru:"Тест"},{id:"rate",kk:"Рейтинг",ru:"Рейтинг"},{id:"orders",kk:"Бұйрықтар",ru:"Приказы"},{id:"useful",kk:"Пайдалы",ru:"Полезное"},{id:"author",kk:"Автор",ru:"Автор"}]; // разделы меню (можно переопределить в config.js)
+// ===== 12. ПОИСК ОРГАНИЗАЦИЙ, О проекте, МЕНЮ, ВХОД ПО ПРОЕКТУ =====
+const SECT=window.SECTIONS||[{id:"test",kk:"Тест",ru:"Тест"},{id:"rate",kk:"Рейтинг",ru:"Рейтинг"},{id:"orders",kk:"Бұйрықтар",ru:"Приказы"},{id:"useful",kk:"Пайдалы",ru:"Полезное"},{id:"author",kk:"Жоба туралы",ru:"О проекте"}]; // разделы меню (можно переопределить в config.js)
 const nid=s=>String(s==null?"":s).trim().replace(/^0+(?=\d)/,""); // сравнение ID/БИН без потери нулей слева
 const orgName=id=>{const o=ORGS.find(x=>nid(x.id)===nid(id));return o?pick(o.kk,o.ru):""}; // название организации на текущем языке
 const regOf=id=>{const o=ORGS.find(x=>nid(x.id)===nid(id));return o?o.rk:""}; // область организации
@@ -336,7 +336,7 @@ function fillOrgs(k){ // подсказки организаций по введ
  const res=ORGS.filter(o=>(!reg||o.rk===reg)&&w.every(x=>norm(o.kk+" "+o.ru).includes(x))).slice(0,3); // совпадения (до 3)
  el.innerHTML=res.map(o=>`<button type="button" class="sug" data-so="${esc(o.id)}" data-k="${k}">${esc(pick(o.kk,o.ru))}</button>`).join("")||`<p class="muted">${t("nf")}</p>`} // список подсказок
 function pjHtml(){return S.proj?`<p class="muted">✔ ${t("proj_ok")}</p>`:S.pj?`<input type="text" id="pn" placeholder="${t("name_ph")}"><input type="text" id="pc" placeholder="${t("code")}"><button data-pgo="1" style="background:#0066CC;color:#fff;border:none;font-weight:600">${t("enter")}</button><p class="err" id="e_pj"></p>`:`<button data-pj="1" style="background:#FFFFFF;color:#0066CC;border:1.5px solid #0066CC;font-weight:600;margin-top:8px">🔑 ${t("project")}</button>`} // панель входа по коду
-function author(){ // страница «Автор»: фото, текст, контакты
+function author(){ // страница «О проекте»: фото, текст, контакты
  const wa=CFG.phone_whatsapp?`https://wa.me/${esc(String(CFG.phone_whatsapp).replace(/\D/g,""))}?text=${encodeURIComponent(t("wa_support"))}`:""; // ссылка WhatsApp (только цифры номера)
  const btn=(u,l)=>isH(u)?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`:""; // кнопка-ссылка
  $("#app").innerHTML=`${CFG.about_photo?`<img src="images/banner/${esc(CFG.about_photo)}" alt="" style="width:120px;height:120px;object-fit:cover;border-radius:50%;display:block;margin-bottom:12px" onerror="this.remove()">`:""}<h2>${t("about_t")}</h2><p style="white-space:pre-line;line-height:1.6">${esc(t("about"))}</p><div class="row">${wa?`<a class="btn" style="background:#25D366;color:#fff;border:none;font-weight:600" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:""}${isH(CFG.url_instagram)?`<a class="btn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:none;font-weight:600" href="${esc(CFG.url_instagram)}" target="_blank" rel="noopener">Instagram</a>`:""}${isH(CFG.url_youtube)?`<a class="btn" style="background:#FF0000;color:#fff;border:none;font-weight:600" href="${esc(CFG.url_youtube)}" target="_blank" rel="noopener">YouTube</a>`:""}</div>`} // страница целиком
