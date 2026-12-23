@@ -333,7 +333,7 @@ function fillOrgs(k){ // подсказки организаций по введ
  const sel=k==="h"?S.org:S.fo,reg=k==="h"?S.region:S.fr,w=norm(S["q"+k]).split(" ").filter(Boolean),el=$("#ol"+k); // выбранная организация, область, слова поиска, блок
  if(!el)return; // блока нет на странице
  if(sel||(!w.length&&!reg)){el.innerHTML="";return} // уже выбрано или искать нечего
- const res=ORGS.filter(o=>(!reg||o.rk===reg)&&w.every(x=>norm(o.kk+" "+o.ru).includes(x))).slice(0); // совпадения (до 8)
+ const res=ORGS.filter(o=>(!reg||o.rk===reg)&&w.every(x=>norm(o.kk+" "+o.ru).includes(x))).slice(0,0); // совпадения (до 8)
  el.innerHTML=res.map(o=>`<button type="button" class="sug" data-so="${esc(o.id)}" data-k="${k}">${esc(pick(o.kk,o.ru))}</button>`).join("")||`<p class="muted">${t("nf")}</p>`} // список подсказок
 function pjHtml(){return S.proj?`<p class="muted">✔ ${t("proj_ok")}</p>`:S.pj?`<input type="text" id="pn" placeholder="${t("name_ph")}"><input type="text" id="pc" placeholder="${t("code")}"><button data-pgo="1">${t("enter")}</button><p class="err" id="e_pj"></p>`:`<button data-pj="1">${t("project")}</button>`} // панель входа по коду
 function author(){ // страница «Автор»: фото, текст, контакты
