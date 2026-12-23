@@ -339,7 +339,7 @@ function pjHtml(){return S.proj?`<p class="muted">✔ ${t("proj_ok")}</p>`:S.pj?
 function author(){ // страница «Автор»: фото, текст, контакты
  const wa=CFG.phone_whatsapp?`https://wa.me/${esc(String(CFG.phone_whatsapp).replace(/\D/g,""))}?text=${encodeURIComponent(t("wa_support"))}`:""; // ссылка WhatsApp (только цифры номера)
  const btn=(u,l)=>isH(u)?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`:""; // кнопка-ссылка
- $("#app").innerHTML=`${CFG.about_photo?`<img src="images/banner/${esc(CFG.about_photo)}" alt="" style="max-width:140px;border-radius:50%" onerror="this.remove()">`:""}<h2>${t("about_t")}</h2><p>${esc(t("about"))}</p><div class="row">${wa?`<a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:""}${btn(CFG.url_instagram,"Instagram")}${btn(CFG.url_youtube,"YouTube")}</div>`} // страница целиком
+ $("#app").innerHTML=`${CFG.about_photo?`<img src="images/banner/${esc(CFG.about_photo)}" alt="" style="max-width:140px;border-radius:50%" onerror="this.remove()">`:""}<h2>${t("about_t")}</h2><p style="white-space:pre-line;line-height:1.6">${esc(t("about"))}</p><div class="row">${wa?`<a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:""}${btn(CFG.url_instagram,"Instagram")}${btn(CFG.url_youtube,"YouTube")}</div>`} // страница целиком
 function mod(m){ // подключаемый раздел (калькулятор, диагнозы...): файл грузится при первом открытии
  const run=()=>window.MODS&&MODS[m.id]&&MODS[m.id].render($("#app"),{S,CFG,ORGS,RUBS,QB,CNT,pick,esc,t,norm,getCSV,api,ls}); // запуск модуля с набором помощников
  if(window.MODS&&MODS[m.id])return run(); // уже загружен
